@@ -2,9 +2,9 @@
 
 # BaseDatosRecetas
 
-**Recetario en JSON para la app [Cocina Rápida](https://github.com/alherca25/CocinaArguinyano).**
+**Recetario en JSON para la app [Cocina Rápida](https://github.com/alherca25/Cocina-Rapida).**
 
-![Recetas](https://img.shields.io/badge/recetas-126-C8553D)
+![Recetas](https://img.shields.io/badge/recetas-154-C8553D)
 ![Categorías](https://img.shields.io/badge/categorías-11-3B2F25)
 ![Formato](https://img.shields.io/badge/formato-JSON-black?logo=json)
 
@@ -12,7 +12,7 @@
 
 ---
 
-Este repositorio **solo contiene datos**: no tiene código. Las apps de [CocinaArguinyano](https://github.com/alherca25/CocinaArguinyano) leen y editan el archivo [`CocinaArguinyano.json`](CocinaArguinyano.json).
+Este repositorio **solo contiene datos**: no tiene código. Las apps de [Cocina Rápida](https://github.com/alherca25/Cocina-Rapida) leen y editan el archivo [`CocinaArguinyano.json`](CocinaArguinyano.json).
 
 ## Índice
 
@@ -63,33 +63,34 @@ El archivo es un objeto. Cada clave es una categoría y su valor es una lista de
 |---|---|---|
 | `nombre` | texto | Nombre de la receta. No puede repetirse en todo el recetario. |
 | `pagina` | texto | Página del libro. Las recetas importadas del Excel la guardan como `"185.0"`. |
+| `fuente` | texto | Opcional. Enlace a la página de donde sale la receta, si no es del libro. |
 | `elaboracion` | texto | Los pasos, separados por una línea en blanco (`\n\n`). |
 | `filtros.vegetariano` | booleano | Si es `true`, la receta aparece con el filtro «Vegetariano». |
 | `filtros.gluten_free` | booleano | Si es `true`, la receta aparece con el filtro «Sin gluten». |
 | `ingredientes[].nombre` | texto | Nombre del ingrediente. La lista de la compra suma los ingredientes que tienen el mismo nombre. |
-| `ingredientes[].cantidad` | texto | La cantidad, escrita como texto (por ejemplo `"1000"` o `"0.5"`). |
+| `ingredientes[].cantidad` | texto | La cantidad, escrita como texto (por ejemplo `"1000"` o `"0.5"`). Vacía significa «al gusto». |
 | `ingredientes[].unidad` | texto | `uds` (unidades), `g` (gramos), `mL` (mililitros) o `cuch` (cucharadas). |
 
 ## Categorías
 
 | Categoría | Recetas | Vegetarianas | Sin gluten |
 |---|---:|---:|---:|
-| Sopas | 5 | 2 | 1 |
-| Cremas | 5 | 3 | 4 |
-| Verduras | 7 | 4 | 3 |
-| Legumbres | 12 | 4 | 8 |
-| Huevos | 7 | 3 | 4 |
-| Arroces | 15 | 2 | 13 |
-| Pastas | 15 | 3 | 0 |
-| Carnes | 17 | 0 | 10 |
-| Pescados | 18 | 0 | 8 |
-| Postres | 17 | 17 | 7 |
-| Panes | 8 | 5 | 1 |
-| **Total** | **126** | **43** | **59** |
+| Sopas | 7 | 4 | 1 |
+| Cremas | 6 | 4 | 0 |
+| Verduras | 12 | 9 | 6 |
+| Legumbres | 16 | 8 | 2 |
+| Huevos | 9 | 5 | 4 |
+| Arroces | 16 | 3 | 3 |
+| Pastas | 16 | 4 | 0 |
+| Carnes | 19 | 0 | 6 |
+| Pescados | 23 | 0 | 9 |
+| Postres | 20 | 20 | 4 |
+| Panes | 10 | 7 | 0 |
+| **Total** | **154** | **64** | **35** |
 
 **Criterio de los filtros:**
 - *Vegetariana* significa ovo-láctea: sin carne, pescado, marisco ni caldos de origen animal. Puede llevar huevo, leche y queso.
-- *Sin gluten* significa que ningún ingrediente lleva trigo, cebada, centeno o avena. Se descartan también los procesados que suelen llevarlos, como la salsa de soja, las pastillas de caldo o la morcilla.
+- *Sin gluten* significa que ningún ingrediente lleva gluten **ni puede llevarlo según la marca**. Por eso se descartan también las recetas con procesados como la salsa de soja, los caldos preparados o los embutidos.
 - Si cocinas para alguien con celiaquía, revisa siempre las etiquetas de los productos.
 
 Las recetas sin página no son del libro: se añadieron después.
